@@ -11,7 +11,7 @@ android {
         versionName = "1.1.0"
     }
     // one APK per CPU type (smaller) plus a universal one that runs everywhere
-    splits { abi { isEnable = true; reset(); include("arm64-v8a", "armeabi-v7a", "x86_64"); isUniversalApk = true } }
+    splits { abi { isEnable = true; reset(); include("arm64-v8a"); isUniversalApk = false } }
     packaging { jniLibs { useLegacyPackaging = true } }   // required by the bundled python/ffmpeg
     sourceSets["main"].assets.srcDirs("../../web")        // same React UI as the desktop app
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
