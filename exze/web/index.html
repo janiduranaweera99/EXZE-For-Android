@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EXZE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+if(window.AndroidBridge){const cb={};let n=0;
+ window.pywebview={api:new Proxy({},{get:(_,m)=>(...a)=>new Promise(r=>{const id=++n;cb[id]=r;AndroidBridge.call(id,String(m),JSON.stringify(a));})})};
+ window.__resolve=(id,v)=>{const f=cb[id];delete cb[id];f&&f(v);};}
+</script>
+<script>
+(function(){
+ const L=[["vendor/tailwind.js","https://cdn.tailwindcss.com/3.4.17"],
+  ["vendor/react.js","https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"],
+  ["vendor/react-dom.js","https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"],
+  ["vendor/babel.js","https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"]];
+ const load=u=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+ window.__boot=L.reduce((p,[a,b])=>p.then(()=>load(a).catch(()=>load(b))),Promise.resolve());
+})();
+</script>
+<style>
+:root{--blur:24px;--accent:#7aa2ff}
+[data-theme=standard-dark]{--b1:#14161b;--b2:#14161b;--b3:#14161b;--glass:#1c1f26;--line:#2c313b;--text:#eceff4;--muted:#8d95a5}
+[data-theme=standard-light]{--b1:#f1f3f6;--b2:#f1f3f6;--b3:#f1f3f6;--glass:#ffffff;--line:#dde1e8;--text:#161a23;--muted:#667085}
+[data-theme=liquid-dark]{--b1:#0b1020;--b2:#1b2a55;--b3:#3a1d5c;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--text:#eef2ff;--muted:#9aa6c7}
+[data-theme=frosted-light]{--b1:#dfe8f7;--b2:#f6e3ef;--b3:#d9f0ee;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.9);--text:#18203a;--muted:#5d6785}
+[data-theme=midnight-neon]{--b1:#05020f;--b2:#2a0a4a;--b3:#06314a;--glass:rgba(160,80,255,.10);--line:rgba(190,120,255,.35);--text:#f3e9ff;--muted:#a58bd0}
+[data-theme=cyber-glass]{--b1:#02100f;--b2:#053b36;--b3:#0b2a4a;--glass:rgba(0,255,220,.07);--line:rgba(0,255,220,.28);--text:#e4fffb;--muted:#7fb8b1}
+[data-theme=aurora]{--b1:#071a14;--b2:#0f4a3a;--b3:#3b1d6e;--glass:rgba(120,255,190,.08);--line:rgba(140,255,200,.22);--text:#eafff5;--muted:#8cc4ad}
+[data-theme=sunset]{--b1:#1c0b14;--b2:#6a2433;--b3:#7a4a14;--glass:rgba(255,170,130,.09);--line:rgba(255,180,140,.26);--text:#fff1ea;--muted:#d0a595}
+[data-theme=ocean]{--b1:#041526;--b2:#0a3b66;--b3:#0b5560;--glass:rgba(120,200,255,.09);--line:rgba(140,210,255,.25);--text:#e8f6ff;--muted:#8db6d0}
+[data-theme=rose]{--b1:#fbeef2;--b2:#f9d6e4;--b3:#efd9fb;--glass:rgba(255,255,255,.6);--line:rgba(255,255,255,.95);--text:#3a1626;--muted:#8a5a70}
+[data-theme=forest]{--b1:#0a140c;--b2:#1d3d1f;--b3:#3a3a12;--glass:rgba(170,230,120,.07);--line:rgba(170,230,120,.2);--text:#eef8e8;--muted:#9ab592}
+[data-theme=graphite]{--b1:#0d0d0f;--b2:#26262b;--b3:#1a1a1e;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f2f2f4;--muted:#9a9aa3}
+html,body,#root{height:100%}
+body{margin:0;color:var(--text);font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+ background:radial-gradient(60% 50% at 15% 10%,var(--b2),transparent 70%),radial-gradient(50% 50% at 90% 85%,var(--b3),transparent 70%),var(--b1);background-attachment:fixed}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.18)}
+.muted{color:var(--muted)}
+.btn{background:var(--accent);color:var(--on-accent,#07101f);font-weight:600;border-radius:12px;padding:.6rem 1.2rem;transition:filter .15s}
+.btn:hover{filter:brightness(1.1)} .btn:disabled{opacity:.5}
+.ghost{border:1px solid var(--line);border-radius:10px;padding:.3rem .7rem;font-size:.8rem}
+.ghost:hover{background:var(--glass)}
+.tile{text-align:left;padding:.9rem 1rem;transition:transform .12s,border-color .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 24px -6px var(--accent)}
+select,option{background:var(--b1);color:var(--text)}select{border:1px solid var(--line);border-radius:10px;padding:.3rem .6rem}
+input[type=text]{background:transparent;outline:none;width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip{font-size:.68rem;border:1px solid var(--line);border-radius:99px;padding:.05rem .45rem}.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}.seg button{padding:.35rem .9rem;border-radius:9px;font-size:.85rem}.seg button.on{background:var(--accent);color:var(--on-accent)}.seg button:disabled{opacity:.4}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);transition:width .4s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="root"></div>
+<script type="text/plain" id="src">
+const {useState,useEffect,useRef}=React;
+const api=()=>window.pywebview&&window.pywebview.api;
+const size=b=>!b?"~ —":b>=1e9?(b/1e9).toFixed(2)+" GB":(b/1e6).toFixed(1)+" MB";
+const dur=s=>{s=Math.round(s||0);return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":")};
+const spd=b=>b?(b/1e6).toFixed(1)+" MB/s":"—";
+const eta=s=>s==null?"—":s>=60?Math.floor(s/60)+"m "+s%60+"s":s+"s";
+const THEMES=[
+["standard-dark","Standard Dark","#4f8cff","#14161b,#2c313b"],["standard-light","Standard Light","#2563eb","#f1f3f6,#ffffff"],
+["liquid-dark","Liquid Dark","#7aa2ff","#1b2a55,#3a1d5c"],["frosted-light","Frosted Light","#3a6df0","#dfe8f7,#f6e3ef"],
+["midnight-neon","Midnight Neon","#c26bff","#2a0a4a,#06314a"],["cyber-glass","Cyber Glass","#19f0d0","#053b36,#0b2a4a"],
+["aurora","Aurora","#4ade80","#0f4a3a,#3b1d6e"],["sunset","Sunset","#ff7a59","#6a2433,#7a4a14"],
+["ocean","Ocean","#38bdf8","#0a3b66,#0b5560"],["rose","Rose Quartz","#e11d74","#f9d6e4,#efd9fb"],
+["forest","Forest","#84cc16","#1d3d1f,#3a3a12"],["graphite","Graphite","#e5e7eb","#26262b,#1a1a1e"]];
+const SWATCHES=["#4f8cff","#7aa2ff","#38bdf8","#19f0d0","#4ade80","#84cc16","#facc15","#ff7a59","#f472b6","#c26bff"];
+const lum=h=>{const n=parseInt(h.slice(1),16);const c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const themeAccent=k=>(THEMES.find(t=>t[0]===k)||THEMES[2])[2];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+
+function Notice({cfg,save,hide}){
+  if(cfg.hide_notice||hide.v)return null;
+  return <div className="glass flex items-center gap-3 px-4 py-3 text-sm max-w-2xl mx-auto mt-8" role="note">
+    <span className="flex-1 muted">You are responsible for following copyright law and each platform’s terms. Only download what you have the right to save.</span>
+    <button className="ghost" onClick={()=>save({hide_notice:true})}>Don’t show again</button>
+    <button aria-label="Dismiss" className="ghost" onClick={()=>hide.set({v:true})}>✕</button></div>;
+}
+
+function Home({cfg,save,onInfo,onPlaylist,shared}){
+  const [url,setUrl]=useState(""),[busy,setBusy]=useState(false),[err,setErr]=useState(""),hide=useState({v:false});
+  const go=async(u=url)=>{if(!u.trim())return;setBusy(true);setErr("");
+    const r=await api().fetch_info(u);setBusy(false);r.error?setErr(r.error):r.playlist?onPlaylist(r.playlist):onInfo(r);};
+  const paste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(/^https?:\/\//.test(t)){setUrl(t);}}catch{}};
+  useEffect(()=>{if(shared){setUrl(shared.u);go(shared.u);}},[shared&&shared.t]);
+  return <div className="h-full flex flex-col justify-center pb-16">
+    <h1 className="text-center text-5xl font-semibold tracking-tight mb-2">Paste a link</h1>
+    <p className="text-center muted mb-8">See every quality and its file size before you download.</p>
+    <div className="glass flex items-center gap-2 p-2 max-w-2xl w-full mx-auto">
+      <input type="text" value={url} placeholder="https://" onFocus={paste} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()} className="px-3 py-2"/>
+      <button className="ghost" onClick={paste}>Paste</button>
+      <button className="btn" disabled={busy} onClick={()=>go()}>{busy?"Fetching…":"Start"}</button></div>
+    {err&&<p className="text-center mt-4 text-red-400 text-sm max-w-2xl mx-auto">Couldn’t read that link: {err}</p>}
+    <Notice cfg={cfg} save={save} hide={{v:hide[0].v,set:hide[1]}}/></div>;
+}
+
+
+const Tile=({t,sub,sel,onPick,badge,save})=><button onClick={()=>onPick(t)} className={"glass tile "+(sel&&sel.id===t.id?"sel":"")}>
+  <div className="flex items-center justify-between gap-2"><span className="font-semibold">{t.label}</span>{badge&&<span className="chip">{badge}</span>}</div>
+  <div className="muted text-xs mt-0.5">{sub}</div>
+  <div className="text-sm mt-2">{(t.est?"~ ":"")+size(t.size)}</div>{save!=null&&<div className="text-xs mt-0.5" style={{color:"var(--accent)"}}>{save}</div>}</button>;
+
+const MODES=[["original","Original","H.264 · best compatibility, no re-encode"],["smaller","Smaller","VP9 / AV1 · native, no re-encode, MKV"],["compressed","Compressed","H.265 re-encode · much smaller, takes extra time"]];
+const LVL=[["light","Light"],["balanced","Balanced"],["max","Max"]];
+const parseT=v=>{v=String(v).trim();if(!v)return null;if(/^\d+(\.\d+)?$/.test(v))return +v;const p=v.split(":").map(Number);if(p.length>3||p.some(isNaN))return null;return p.reduce((a,x)=>a*60+x,0);};
+const fmtT=v=>{v=Math.round(v);const h=Math.floor(v/3600),m=Math.floor(v%3600/60),x=String(v%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`;};
+
+function ClipPanel({total,section,onApply,onClear}){
+  const [a,setA]=useState(fmtT(section?section.start:0)),[b,setB]=useState(fmtT(section?section.end:total)),[precise,setPrecise]=useState(section?section.precise:true);
+  const s=parseT(a),e=parseT(b);
+  const err=s==null||e==null?"Use a time like 4:56 or 1:02:03.":e<=s?"The end time must be after the start time.":e>total+1?`The end is past the video length (${fmtT(total)}).`:"";
+  return <div className="glass p-4 mb-6"><div className="font-semibold mb-1">Clip a section</div>
+    <p className="muted text-xs mb-3">Download only the part you need. Sizes below update to match the clip.</p>
+    <div className="grid grid-cols-[auto_8rem_1fr] gap-x-3 gap-y-2 items-center max-w-xl">
+      <span className="muted text-sm">Start</span><input type="text" aria-label="Start time" value={a} onChange={x=>setA(x.target.value)} className="border border-[var(--line)] rounded-lg px-2 py-1"/>
+      <input type="range" min="0" max={total} value={Math.min(s??0,total)} onChange={x=>setA(fmtT(+x.target.value))}/>
+      <span className="muted text-sm">End</span><input type="text" aria-label="End time" value={b} onChange={x=>setB(x.target.value)} className="border border-[var(--line)] rounded-lg px-2 py-1"/>
+      <input type="range" min="0" max={total} value={Math.min(e??0,total)} onChange={x=>setB(fmtT(+x.target.value))}/></div>
+    <label className="flex items-center gap-2 mt-3 text-sm"><input type="checkbox" checked={precise} onChange={x=>setPrecise(x.target.checked)}/>Precise cut <span className="muted text-xs">(exact start and end; slower because the clip is re-encoded)</span></label>
+    <div className="flex items-center gap-3 mt-4"><button className="btn" disabled={!!err} onClick={()=>onApply({start:s,end:Math.min(e,total),precise})}>Apply clip</button>
+      {section&&<button className="ghost" onClick={onClear}>Use full video</button>}
+      <span className={err?"text-red-400 text-sm":"muted text-sm"}>{err||`Clip length ${fmtT(e-s)}`}</span></div></div>;
+}
+
+function Preview({info,onQueued,onBack,onPlaylist}){
+  const [selId,setSelId]=useState(null),[mode,setMode]=useState("original"),[lvl,setLvl]=useState("balanced");
+  const [section,setSection]=useState(null),[panel,setPanel]=useState(null),[plBusy,setPlBusy]=useState(false),[err,setErr]=useState("");
+  const secLen=section?section.end-section.start:0;
+  const eff=t=>section&&info.duration?{...t,size:Math.round(t.size*secLen/info.duration),duration:secLen,est:true}:t;
+  const all=[...info.video,...info.audio],base=all.find(t=>t.id===selId),sel=base&&eff(base);
+  const has=m=>info.video.some(t=>t.mode===m);
+  const orig=h=>info.video.find(t=>t.mode==="original"&&t.height===h);
+  const shown=info.video.filter(t=>t.mode===mode&&(mode!=="compressed"||t.level===lvl));
+  const pick=(m,l)=>{setMode(m);setLvl(l);if(base&&base.kind==="video"){const n=info.video.find(t=>t.mode===m&&t.height===base.height&&(m!=="compressed"||t.level===l));setSelId(n?n.id:null);}};
+  const saved=t=>{const o=orig(t.height);return o&&o.size&&t.mode!=="original"?"−"+Math.max(0,Math.round((1-t.size/o.size)*100))+"% vs original":null;};
+  const groups=[...new Set(info.audio.map(a=>a.group))];
+  const maxA=Math.max(...info.audio.map(a=>a.size)),smallest=Math.min(...info.audio.map(a=>a.size||1e18));
+  const dl=async()=>{await api().start_download(info.url,base,info.title,info.thumb,section?{section,est:sel.size}:{});onQueued();};
+  const openPl=async()=>{setPlBusy(true);setErr("");const r=await api().fetch_playlist(info.playlist_url);setPlBusy(false);r.error?setErr(r.error):onPlaylist(r.playlist);};
+  return <div className="h-full overflow-auto pr-1 pb-24">
+    <button className="ghost mb-4" onClick={onBack}>← New link</button>
+    <div className="glass flex flex-col sm:flex-row gap-4 p-4 mb-4">
+      {info.thumb&&<img src={info.thumb} className="w-full sm:w-56 rounded-xl object-cover aspect-video" referrerPolicy="no-referrer"/>}
+      <div className="min-w-0"><h2 className="text-xl font-semibold leading-snug">{info.title}</h2>
+        <p className="muted mt-1">{info.uploader}</p><p className="mt-3 text-sm">{dur(info.duration)}</p></div></div>
+    <div className="flex flex-wrap gap-2 mb-4">
+      <button className="ghost" style={section?{borderColor:"var(--accent)"}:null} disabled={!info.duration} onClick={()=>setPanel(panel==="clip"?null:"clip")}>
+        ✂ Clip a section{section?` · ${fmtT(section.start)}–${fmtT(section.end)}`:""}</button>
+      {info.playlist_url&&<button className="ghost" disabled={plBusy} onClick={openPl}>☰ {plBusy?"Loading playlist…":"This video is in a playlist · download playlist"}</button>}</div>
+    {err&&<p className="text-red-400 text-sm mb-3">Couldn’t load the playlist: {err}</p>}
+    {panel==="clip"&&<ClipPanel total={info.duration} section={section} onApply={s=>{setSection(s);setPanel(null);}} onClear={()=>{setSection(null);setPanel(null);}}/>}
+    <div className="flex flex-wrap items-center gap-3 mb-1"><h3 className="font-semibold">Video</h3>
+      <div className="seg" role="tablist">{MODES.map(([k,n])=><button key={k} className={mode===k?"on":""} disabled={!has(k)} onClick={()=>pick(k,lvl)}>{n}</button>)}</div>
+      {mode==="compressed"&&<div className="seg">{LVL.map(([k,n])=><button key={k} className={lvl===k?"on":""} onClick={()=>pick("compressed",k)}>{n}</button>)}</div>}</div>
+    <p className="muted text-xs mb-3">{MODES.find(m=>m[0]===mode)[2]}{mode==="compressed"?" · sizes are estimates":""}</p>
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3 mb-8">
+      {shown.map(t=><Tile key={t.id} t={eff(t)} sel={sel} onPick={x=>setSelId(x.id)} sub={t.container+" · "+t.codec+" · "+dur(eff(t).duration)} save={saved(t)}/>)}
+      {!shown.length&&<p className="muted text-sm">No video streams found.</p>}</div>
+    <h3 className="font-semibold mb-1">Audio</h3><p className="muted text-xs mb-3">Lower bitrate means a smaller file. 128 kbps suits most music; 64 kbps or lower suits talks.</p>
+    {groups.map(g=><div key={g} className="mb-5"><div className="muted text-sm mb-2">{g}</div>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] gap-3">
+        {info.audio.filter(a=>a.group===g).map(t=><Tile key={t.id} t={eff(t)} sel={sel} onPick={x=>setSelId(x.id)} sub={t.bitrate+" · "+dur(eff(t).duration)}
+          badge={t.size===smallest?"Smallest":t.id==="mp3-128"?"Popular":null}
+          save={t.size&&maxA&&t.size<maxA?"−"+Math.round((1-t.size/maxA)*100)+"% vs MP3 320":null}/>)}</div></div>)}
+    <div className="fixed bottom-20 md:bottom-5 right-4 md:right-6 left-4 md:left-[15rem] flex justify-end z-10"><button className="btn shadow-xl" disabled={!sel} onClick={dl}>
+      {sel?`Download ${section?"clip · ":""}${sel.label}${sel.kind==="video"?" "+sel.codec:" "+sel.bitrate} (${(sel.est?"~ ":"")+size(sel.size)})`:"Select a quality"}</button></div></div>;
+}
+
+const A_PRESETS=[["MP3 320 kbps","mp3","320"],["MP3 192 kbps","mp3","192"],["MP3 128 kbps","mp3","128"],["MP3 64 kbps","mp3","64"],["M4A original","m4a",""],["AAC 128 kbps","m4a","128"],["OPUS original","opus",""],["OPUS 64 kbps","opus","64"]];
+const V_HEIGHTS=[2160,1440,1080,720,480,360,240,144];
+function PlaylistView({pl,onBack,onQueued}){
+  const [chk,setChk]=useState(()=>new Set(pl.entries.map(e=>e.index)));
+  const [kind,setKind]=useState("video"),[h,setH]=useState(1080),[comp,setComp]=useState(false),[lvl,setLvl]=useState("balanced"),[ap,setAp]=useState(2);
+  const [caps,setCaps]=useState({compress:true});useEffect(()=>{api().app_info().then(setCaps);},[]);
+  const [num,setNum]=useState(true),[sub,setSub]=useState(true),[from,setFrom]=useState(1),[to,setTo]=useState(pl.entries.length);
+  const picked=pl.entries.filter(e=>chk.has(e.index)),total=picked.reduce((a,e)=>a+e.duration,0);
+  const toggle=i=>setChk(s=>{const n=new Set(s);n.has(i)?n.delete(i):n.add(i);return n;});
+  const range=()=>setChk(new Set(pl.entries.filter((e,i)=>i+1>=from&&i+1<=to).map(e=>e.index)));
+  const start=async()=>{const a=A_PRESETS[ap];
+    const preset=kind==="video"?{kind:"video",height:h,compress:comp,level:lvl}:{kind:"audio",codec:a[1],quality:a[2]||null};
+    await api().start_playlist(picked,preset,{numbering:num,subfolder:sub,title:pl.title,pad:String(Math.max(...pl.entries.map(e=>e.index))).length});onQueued();};
+  return <div className="h-full overflow-auto pr-1 pb-24">
+    <button className="ghost mb-4" onClick={onBack}>← New link</button>
+    <div className="glass p-4 mb-4"><h2 className="text-xl font-semibold">{pl.title}</h2>
+      <p className="muted text-sm mt-1">{pl.uploader?pl.uploader+" · ":""}{pl.count} videos{pl.total>pl.count?` (${pl.total-pl.count} unavailable, skipped)`:""}</p></div>
+    <div className="glass p-4 mb-4 space-y-3">
+      <div className="flex flex-wrap items-center gap-3"><span className="font-semibold">Format</span>
+        <div className="seg"><button className={kind==="video"?"on":""} onClick={()=>setKind("video")}>Video</button><button className={kind==="audio"?"on":""} onClick={()=>setKind("audio")}>Audio only</button></div>
+        {kind==="video"?<><select aria-label="Maximum resolution" value={h} onChange={e=>setH(+e.target.value)}>{V_HEIGHTS.map(x=><option key={x} value={x}>Up to {x}p</option>)}</select>
+          {caps.compress&&<label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={comp} onChange={e=>setComp(e.target.checked)}/>Compress (H.265)</label>}
+          {comp&&caps.compress&&<div className="seg">{LVL.map(([k,n])=><button key={k} className={lvl===k?"on":""} onClick={()=>setLvl(k)}>{n}</button>)}</div>}</>
+        :<select aria-label="Audio quality" value={ap} onChange={e=>setAp(+e.target.value)}>{A_PRESETS.map((p,i)=><option key={i} value={i}>{p[0]}</option>)}</select>}</div>
+      <div className="flex flex-wrap gap-5 text-sm">
+        <label className="flex items-center gap-2"><input type="checkbox" checked={sub} onChange={e=>setSub(e.target.checked)}/>Save in a folder named after the playlist</label>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={num} onChange={e=>setNum(e.target.checked)}/>Number files (01 - title)</label></div>
+      <div className="flex flex-wrap items-center gap-2 text-sm"><span className="muted">Select</span>
+        <button className="ghost" onClick={()=>setChk(new Set(pl.entries.map(e=>e.index)))}>All</button><button className="ghost" onClick={()=>setChk(new Set())}>None</button>
+        <span className="muted ml-3">or videos</span><input type="number" min="1" value={from} onChange={e=>setFrom(+e.target.value)} className="w-16 bg-transparent border border-[var(--line)] rounded-lg px-2 py-1"/>
+        <span className="muted">to</span><input type="number" min="1" value={to} onChange={e=>setTo(+e.target.value)} className="w-16 bg-transparent border border-[var(--line)] rounded-lg px-2 py-1"/>
+        <button className="ghost" onClick={range}>Select range</button></div></div>
+    <div className="space-y-2">{pl.entries.map(e=><label key={e.index} className="glass flex items-center gap-3 p-2 cursor-pointer">
+      <input type="checkbox" checked={chk.has(e.index)} onChange={()=>toggle(e.index)}/><span className="muted text-xs w-8 text-right">{e.index}</span>
+      {e.thumb&&<img src={e.thumb} loading="lazy" className="w-20 aspect-video object-cover rounded-md" referrerPolicy="no-referrer"/>}
+      <span className="flex-1 min-w-0 truncate">{e.title}</span><span className="muted text-xs">{e.duration?dur(e.duration):""}</span></label>)}</div>
+    <div className="fixed bottom-20 md:bottom-5 right-4 md:right-6 left-4 md:left-[15rem] flex justify-end z-10"><button className="btn shadow-xl" disabled={!picked.length} onClick={start}>
+      {picked.length?`Download ${picked.length} ${picked.length===1?"video":"videos"}${total?" · "+dur(total):""}`:"Select at least one video"}</button></div></div>;
+}
+
+const STATUS={queued:"Queued",paused:"Paused",processing:"Merging and converting…",compressing:"Compressing to H.265…"};
+function Library({jobs,lib,refresh}){
+  const A=api();
+  return <div className="h-full overflow-auto pr-1">
+    <h2 className="text-2xl font-semibold mb-4">Downloading</h2>
+    {!jobs.length&&<p className="muted mb-8">Nothing in the queue. Paste a link to start.</p>}
+    <div className="space-y-3 mb-8">{jobs.map(j=><div key={j.id} className="glass p-4">
+      <div className="flex flex-wrap gap-3 items-center"><div className="min-w-0 flex-1 basis-40"><div className="truncate font-medium">{j.title}</div>
+        <div className="muted text-xs">{j.label}</div></div>
+        {(j.status==="downloading"||j.status==="queued")&&<button className="ghost" onClick={()=>A.pause(j.id)}>Pause</button>}
+        {(j.status==="paused"||j.status==="error")&&<button className="ghost" onClick={()=>A.resume(j.id)}>Resume</button>}
+        <button className="ghost" onClick={()=>A.cancel(j.id)}>Cancel</button></div>
+      <div className="bar my-3"><i style={{width:j.pct+"%"}}/></div>
+      <div className="muted text-xs flex gap-4"><span>{j.status==="error"?"Failed: "+j.error:STATUS[j.status]||"Downloading"}</span>
+        {(j.status==="downloading"||j.status==="compressing")&&<span>{j.pct}%</span>}
+        {j.status==="downloading"&&<span>{spd(j.speed)}</span>}
+        {(j.status==="downloading"||j.status==="compressing")&&<span>ETA {eta(j.eta)}</span>}</div></div>)}</div>
+    <h2 className="text-2xl font-semibold mb-4">Library</h2>
+    {!lib.length&&<p className="muted">Finished downloads show up here.</p>}
+    <div className="space-y-3 pb-6">{lib.map(r=><div key={r.id} className="glass p-3 flex flex-wrap gap-3 items-center">
+      {r.thumb&&<img src={r.thumb} className="w-24 rounded-lg aspect-video object-cover" referrerPolicy="no-referrer"/>}
+      <div className="min-w-0 flex-1"><div className="truncate font-medium">{r.title}</div>
+        <div className="muted text-xs mt-1">{r.label} · {size(r.size)} · {new Date(r.ts*1000).toLocaleString()}</div></div>
+      <button className="ghost" onClick={()=>A.play(r.id)}>Play</button>
+      <button className="ghost" onClick={()=>A.open_location(r.id)}>Open folder</button>
+      <button className="ghost" onClick={async()=>{await A.delete_item(r.id);refresh();}}>Delete</button></div>)}</div></div>;
+}
+
+const Row=({l,children})=><div className="flex items-center justify-between gap-4 py-3 border-b border-[var(--line)]"><span>{l}</span>{children}</div>;
+function Settings({cfg,save}){
+  const [msg,setMsg]=useState(""),[ver,setVer]=useState(null);
+  useEffect(()=>{api().app_info().then(setVer);},[]);
+  const acc=cfg.accent||themeAccent(cfg.theme);
+  return <div className="h-full overflow-auto pr-1 pb-6"><h2 className="text-2xl font-semibold mb-4">Settings</h2>
+    <div className="glass p-5 max-w-2xl">
+      <div className="py-3 border-b border-[var(--line)]"><div className="mb-3">Theme</div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(130px,1fr))] gap-2">
+        {THEMES.map(([k,n,,g])=><button key={k} onClick={()=>save({theme:k})} className="ghost !p-2 text-left" style={cfg.theme===k?{borderColor:"var(--accent)",boxShadow:"0 0 0 1px var(--accent)"}:null}>
+          <div className="h-8 rounded-md mb-1.5" style={{background:`linear-gradient(135deg,${g.split(",")[0]},${g.split(",")[1]})`,border:"1px solid var(--line)"}}/>{n}</button>)}</div></div>
+      <div className="py-3 border-b border-[var(--line)]"><div className="flex items-center justify-between mb-3"><span>Accent color</span>
+        <span className="flex items-center gap-2"><span className="muted text-xs">{cfg.accent?acc:"Theme default"}</span>
+        {cfg.accent&&<button className="ghost" onClick={()=>save({accent:""})}>Reset</button>}</span></div>
+        <div className="flex flex-wrap items-center gap-2">
+          {SWATCHES.map(c=><button key={c} aria-label={c} onClick={()=>save({accent:c})} className="w-7 h-7 rounded-full" style={{background:c,border:acc.toLowerCase()===c?"2px solid var(--text)":"1px solid var(--line)"}}/>)}
+          <input type="color" aria-label="Custom accent" value={acc} onChange={e=>save({accent:e.target.value})} className="w-9 h-7 bg-transparent cursor-pointer"/></div></div>
+      <Row l={"Glass blur ("+cfg.blur+"px)"}><input type="range" min="0" max="48" value={cfg.blur} onChange={e=>save({blur:+e.target.value})}/></Row>
+      {!(ver&&ver.platform==="android")&&<Row l="Download folder"><span className="flex items-center gap-2 min-w-0"><span className="muted text-xs truncate max-w-[16rem]">{cfg.folder}</span>
+        <button type="button" className="ghost" onClick={async()=>{const f=await api().pick_folder();f&&save({folder:f});}}>Change</button></span></Row>}
+      {ver&&ver.platform==="android"&&<Row l="Saved to"><span className="muted text-sm">Downloads/EXZE</span></Row>}
+      <Row l="Sort into Audio and Video subfolders"><input type="checkbox" checked={cfg.subfolders} onChange={e=>save({subfolders:e.target.checked})}/></Row>
+      <Row l="Simultaneous downloads"><select value={cfg.concurrent||2} onChange={e=>save({concurrent:+e.target.value})}>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n}</option>)}</select></Row>
+      <Row l="Filename template"><input type="text" className="!w-64 border border-[var(--line)] rounded-lg px-2 py-1 text-sm" value={cfg.template} onChange={e=>save({template:e.target.value})}/></Row>
+      <div className="pt-4 flex items-center gap-3"><button className="btn" onClick={async()=>{setMsg("Updating yt-dlp…");const r=await api().update_ytdlp();setMsg(r.msg);}}>Update yt-dlp</button>
+        <span className="muted text-sm">{msg}</span></div>
+      {ver&&<p className="muted text-xs mt-3">EXZE {ver.app} · yt-dlp {ver.ytdlp} ({ver.updated?"updated":"bundled"})</p>}</div></div>;
+}
+
+function App(){
+  const [cfg,setCfg]=useState(null),[view,setView]=useState("home"),[info,setInfo]=useState(null),[jobs,setJobs]=useState([]),[lib,setLib]=useState([]),[tab,setTab]=useState("home"),[pl,setPl]=useState(null),[shared,setShared]=useState(null);
+  const ref=useRef(null),timer=useRef();
+  const save=p=>{const n={...ref.current,...p};ref.current=n;setCfg(n);clearTimeout(timer.current);timer.current=setTimeout(()=>api().save_settings(n),300);};
+  const refresh=async()=>{const j=await api().get_jobs(),l=await api().get_library();setJobs(o=>same(o,j)?o:j);setLib(o=>same(o,l)?o:l);};
+  const poll=()=>{const A=api();A.get_shared&&A.get_shared().then(u=>{if(u){setInfo(null);setPl(null);setView("home");setTab("home");setShared({u,t:Date.now()});}});};
+  useEffect(()=>{window.__poll=poll;const init=()=>api().get_settings().then(c=>{ref.current=c;setCfg(c);poll();});
+    window.pywebview?init():window.addEventListener("pywebviewready",init);},[]);
+  useEffect(()=>{if(!cfg)return;refresh();const t=setInterval(refresh,800);return()=>clearInterval(t);},[!!cfg]);
+  useEffect(()=>{if(!cfg)return;const r=document.documentElement.style,a=cfg.accent||themeAccent(cfg.theme);
+    document.body.dataset.theme=cfg.theme;r.setProperty("--accent",a);r.setProperty("--on-accent",lum(a)>.4?"#0b1020":"#ffffff");r.setProperty("--blur",cfg.blur+"px");},[cfg]);
+  if(!cfg)return <div className="p-10 muted">Start EXZE with <code>python app.py</code>.</div>;
+  const nav=[["home","Home"],["library","Library"+(jobs.length?` (${jobs.length})`:"")],["settings","Settings"]];
+  const reset=()=>{setInfo(null);setPl(null);setView("home");};
+  const queued=()=>{setTab("library");refresh();};
+  return <div className="h-full flex gap-4 p-4">
+    <aside className="glass w-52 p-4 hidden md:flex flex-col gap-1 shrink-0">
+      <div className="text-2xl font-bold tracking-wide px-2 mb-4">EXZE</div>
+      {nav.map(([k,n])=><button key={k} onClick={()=>setTab(k)} className={"text-left px-3 py-2 rounded-xl "+(tab===k?"bg-[var(--line)]":"hover:bg-[var(--glass)]")}>{n}</button>)}</aside>
+    <main className="flex-1 min-w-0 pb-16 md:pb-0">
+      {tab==="home"&&view==="home"&&<Home cfg={cfg} save={save} onInfo={i=>{setInfo(i);setView("preview");}} onPlaylist={p=>{setPl(p);setView("playlist");}} shared={shared}/>}
+      {tab==="home"&&view==="preview"&&info&&<Preview info={info} onBack={reset} onQueued={queued} onPlaylist={p=>{setPl(p);setView("playlist");}}/>}
+      {tab==="home"&&view==="playlist"&&pl&&<PlaylistView pl={pl} onBack={reset} onQueued={queued}/>}
+      {tab==="library"&&<Library jobs={jobs} lib={lib} refresh={refresh}/>}
+      {tab==="settings"&&<Settings cfg={cfg} save={save}/>}</main>
+    <nav className="glass md:hidden fixed bottom-0 inset-x-0 z-20 flex justify-around py-2 !rounded-none" style={{paddingBottom:"calc(.5rem + env(safe-area-inset-bottom))"}}>
+      {nav.map(([k,n])=><button key={k} onClick={()=>setTab(k)} className={"px-4 py-2 rounded-xl text-sm "+(tab===k?"bg-[var(--line)]":"")}>{n}</button>)}</nav></div>;
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+<script>__boot.then(()=>{const c=Babel.transform(document.getElementById("src").textContent,{presets:["react"]}).code;(0,eval)(c);})
+.catch(e=>{document.getElementById("root").textContent="Could not load the UI libraries: "+e;});</script></body></html>
